@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<!-- Subject: qiraat | html/qiraat/qiraat.html -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../ux.css">
+  <title>أطلس أسانيد القراءات العشر الكبرى | النشر في القراءات العشر لابن الجزري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="../../lib/vis-network.min.js"></script>
+  <script src="../../dataset/qiraat_data.js"></script>
+  <script src="../../dataset/qiraat_bukhari_crossref.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&display=swap');
+    
+    :root {
+      /* Dark Theme (Default) */
+      --bg-dark: #070b14;
+      --header-bg: linear-gradient(180deg, #101728 0%, #080d1a 100%);
+      --controls-bg: #0b1120;
+      --card-dark: #0f172a;
+      --card-border: #1e293b;
+      --card-hover: #162032;
+      --sanad-bg: #080d1a;
+      --sanad-border: #1e2d45;
+      --matn-bg: #0a1120;
+      --matn-border: rgba(245, 158, 11, 0.25);
+      --gold-primary: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-dark: #b45309;
+      --emerald-primary: #10b981;
+      --emerald-dark: #047857;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --canvas-bg: #070b14;
+      --input-bg: #1e293b;
+      --input-border: #334155;
+      --pill-bg: rgba(30, 41, 59, 0.7);
+      --pill-border: #334155;
+      --accent-blue: #38bdf8;
+      --accent-purple: #a855f7;
+    }
+
+    /* Light Theme */
+    body.light-theme {
+      --bg-dark: #f8fafc;
+      --header-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      --controls-bg: #ffffff;
+      --card-dark: #ffffff;
+      --card-border: #cbd5e1;
+      --card-hover: #f1f5f9;
+      --sanad-bg: #f8fafc;
+      --sanad-border: #cbd5e1;
+      --matn-bg: #fffbeb;
+      --matn-border: rgba(217, 119, 6, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --canvas-bg: #f8fafc;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --pill-bg: rgba(241, 245, 249, 0.9);
+      --pill-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--header-bg);
+      border-bottom: 1px solid #1e2d45;
+      padding: 10px 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    body.light-theme header {
+      background: #faf7f0 !important;
+      border-bottom-color: #dfd6c3;
+      box-shadow: 0 4px 15px rgba(44, 34, 18, 0.06);
+    }
+
+    .header-content {
+      max-width: 1800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-portal-back {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-portal-back:hover {
+      background: var(--gold-primary);
+      color: #0f172a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle, #f59e0b 0%, #92400e 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    }
+
+    .title-text h1 {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-text p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-pills {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill b {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #334155;
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .btn-active {
+      background: var(--gold-primary) !important;
+      color: #0f172a !important;
+      border-color: var(--gold-primary) !important;
+      font-weight: 700;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #000;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    }
+
+    
+    /* PRO UI/UX: Light Theme Buttons & Controls */
+    body.light-theme .btn {
+      background: #ffffff !important;
+      color: #111b2b !important;
+      border: 1px solid #dfd6c3 !important;
+      box-shadow: 0 1px 3px rgba(44, 34, 18, 0.05) !important;
+      font-weight: 700 !important;
+    }
+    body.light-theme .btn:hover {
+      background: #fdfbf7 !important;
+      border-color: #b38022 !important;
+      color: #8c6010 !important;
+      box-shadow: 0 2px 6px rgba(179, 128, 34, 0.15) !important;
+    }
+    body.light-theme .btn-active {
+      background: linear-gradient(135deg, #b38022 0%, #8c6010 100%) !important;
+      color: #ffffff !important;
+      border-color: #6b4706 !important;
+      box-shadow: 0 2px 8px rgba(140, 96, 16, 0.3) !important;
+      font-weight: 800 !important;
+    }
+    body.light-theme .btn-gold {
+      background: linear-gradient(135deg, #cfa144 0%, #b38022 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid #8c6010 !important;
+      box-shadow: 0 2px 8px rgba(179, 128, 34, 0.25) !important;
+    }
+    body.light-theme .btn-gold:hover {
+      background: linear-gradient(135deg, #dfb455 0%, #cfa144 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(179, 128, 34, 0.35) !important;
+    }
+    body.light-theme .inspector-header button.btn {
+      background: #ffffff !important;
+      border-color: #dfd6c3 !important;
+      color: #5e6f85 !important;
+    }
+    body.light-theme .inspector-header button.btn:hover {
+      background: #fee2e2 !important;
+      border-color: #f87171 !important;
+      color: #dc2626 !important;
+    }
+    body.light-theme .filter-group label {
+      color: #5e6f85 !important;
+      font-weight: 700 !important;
+    }
+    body.light-theme .filter-group select,
+    body.light-theme .filter-group input {
+      background: #ffffff !important;
+      border-color: #dfd6c3 !important;
+      color: #111b2b !important;
+      font-weight: 600 !important;
+    }
+    body.light-theme .filter-group select:focus,
+    body.light-theme .filter-group input:focus {
+      border-color: #b38022 !important;
+      box-shadow: 0 0 0 2px rgba(179, 128, 34, 0.15) !important;
+    }
+    body.light-theme .adv-search-box {
+      background: #ffffff !important;
+      border-color: #dfd6c3 !important;
+    }
+    body.light-theme .adv-search-box input {
+      color: #111b2b !important;
+    }
+    body.light-theme .adv-search-box:focus-within {
+      border-color: #b38022 !important;
+      box-shadow: 0 0 0 2px rgba(179, 128, 34, 0.15) !important;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--controls-bg);
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 25;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    body.light-theme .controls-bar {
+      background: #faf7f0 !important;
+      border-bottom-color: #dfd6c3;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .filter-group select, .filter-group input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-group select:focus, .filter-group input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    /* Advanced Search Box */
+    .adv-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+
+    .adv-search-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 5px 8px;
+      font-size: 12px;
+      width: 240px;
+      outline: none;
+    }
+
+    .adv-search-box select {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--input-border);
+      color: var(--gold-light);
+      font-size: 11px;
+      padding: 4px 6px;
+      margin-right: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Main Workspace Layout */
+    .main-workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar (in RTL: Physical Right) */
+    .left-sidebar {
+      width: 340px;
+      background: #0a0f1d;
+      border-left: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    body.light-theme .left-sidebar {
+      background: #faf8f2;
+      border-left-color: #dfd6c3;
+    }
+
+    .left-sidebar.collapsed {
+      margin-right: -340px;
+    }
+
+    .sidebar-tabs {
+      display: flex;
+      border-bottom: 1px solid #1e293b;
+      background: #0f172a;
+    }
+
+    body.light-theme .sidebar-tabs {
+      background: #f4eee2;
+      border-bottom-color: #dfd6c3;
+    }
+
+    .sidebar-tab {
+      flex: 1;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .sidebar-tab:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .sidebar-tab.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-primary);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .tab-pane {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Qiraat Cards in Sidebar */
+    .qiraat-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    body.light-theme .qiraat-card {
+      background: #ffffff;
+      border-color: #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .qiraat-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .qiraat-card.selected {
+      border-color: var(--gold-primary);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .qiraat-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    body.light-theme .qiraat-card-title {
+      color: #0f172a;
+    }
+
+    .qiraat-badge {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .qiraat-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Graph Viewport */
+    .graph-viewport {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at center, #0e1627 0%, #05070f 100%);
+      overflow: hidden;
+    }
+
+    body.light-theme .graph-viewport {
+      background: radial-gradient(circle at center, #faf7f0 0%, #efe7d6 100%);
+    }
+
+    #network-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Stage Indicator Bar (Prophet on Right ➔ Routes on Left) */
+    .stage-indicator-bar {
+      position: absolute;
+      top: 12px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: rgba(11, 17, 32, 0.88);
+      border: 1px solid #1e293b;
+      padding: 6px 14px;
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+      z-index: 15;
+      font-size: 11px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    body.light-theme .stage-indicator-bar {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .stage-pill {
+      padding: 3px 10px;
+      border-radius: 14px;
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stage-arrow {
+      color: var(--gold-light);
+      font-size: 12px;
+    }
+
+    /* Floating Edge Toggle Handles */
+    .panel-edge-toggle {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 64px;
+      background: var(--controls-bg);
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 22;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+      color: var(--gold-light);
+      font-size: 12px;
+    }
+
+    .panel-edge-toggle:hover {
+      background: var(--gold-primary);
+      color: #0f172a;
+    }
+
+    .edge-right { right: 8px; }
+    .edge-left { left: 8px; }
+
+    /* Floating Graph HUD Controls */
+    .graph-hud {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 20;
+    }
+
+    .hud-btn {
+      width: 36px;
+      height: 36px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: var(--gold-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: all 0.2s;
+    }
+
+    body.light-theme .hud-btn {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #b45309;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .hud-btn:hover {
+      background: var(--gold-primary);
+      color: #0f172a;
+      transform: scale(1.08);
+    }
+
+    /* Right Inspector (in RTL: Physical Left) */
+    .right-inspector {
+      width: 440px;
+      background: #0a0f1d;
+      border-right: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      flex-shrink: 0;
+      box-shadow: -4px 0 25px rgba(0,0,0,0.55);
+      transition: all 0.3s ease;
+      overflow-y: auto;
+    }
+
+    body.light-theme .right-inspector {
+      background: #faf8f2;
+      border-right-color: #dfd6c3;
+    }
+
+    .right-inspector.collapsed {
+      margin-left: -440px;
+    }
+
+    .inspector-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid #1e293b;
+      background: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.light-theme .inspector-header {
+      background: #f4eee2;
+      border-bottom-color: #dfd6c3;
+    }
+
+    .inspector-header h3 {
+      font-size: 13.5px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .inspector-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Narrator Profile Styling (Exact Hadith Schema Design) */
+    .narrator-avatar-box {
+      text-align: center;
+      padding: 16px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+    }
+
+    body.light-theme .narrator-avatar-box {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .narrator-level-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .narrator-main-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+      font-family: 'Amiri', serif;
+      line-height: 1.4;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .meta-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    body.light-theme .meta-box {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .meta-box-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-box-value {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    body.light-theme .meta-box-value {
+      color: #0f172a;
+    }
+
+    .narrator-bio-section {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    body.light-theme .narrator-bio-section {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .narrator-bio-section b {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .source-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--gold-light);
+    }
+
+    /* Modal for Detailed PDF Analysis Report */
+    .report-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .report-modal.open {
+      display: flex;
+    }
+
+    .report-content {
+      background: #0f172a;
+      border: 1px solid var(--gold-primary);
+      border-radius: 12px;
+      width: 900px;
+      max-width: 95vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    }
+
+    .report-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .report-header h2 {
+      font-size: 16px;
+      color: var(--gold-light);
+    }
+
+    .report-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    .report-body h3 {
+      color: var(--gold-light);
+      margin: 16px 0 8px 0;
+      font-size: 14.5px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 4px;
+    }
+
+    .report-body ul {
+      margin-right: 20px;
+      margin-bottom: 14px;
+    }
+  
+    /* Light Theme for Qira'at Narrators & Bukhari Cross-Ref Modal */
+    body.light-theme .report-modal {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    body.light-theme .report-content {
+      background: #fffefb !important;
+      border: 1.5px solid #dfd6c3 !important;
+      box-shadow: 0 15px 50px rgba(44, 34, 18, 0.14) !important;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18) !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .report-header {
+      background: #faf7f0 !important;
+      border-bottom: 1px solid #dfd6c3 !important;
+    }
+    body.light-theme .report-header h2 {
+      color: #8c6010 !important;
+    }
+    body.light-theme .report-content .btn {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .report-content .btn:hover {
+      background: #f1f5f9 !important;
+      border-color: #94a3b8 !important;
+    }
+    body.light-theme .report-content .btn-gold {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #b45309 !important;
+    }
+    body.light-theme .report-content thead tr:first-child {
+      background: #f8fafc !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+      color: #b45309 !important;
+    }
+    body.light-theme .report-content thead tr:last-child {
+      background: #f1f5f9 !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+    body.light-theme .report-content thead th input,
+    body.light-theme .report-content thead th select {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .report-content thead th input:focus,
+    body.light-theme .report-content thead th select:focus {
+      border-color: #d97706 !important;
+      box-shadow: 0 0 6px rgba(217, 119, 6, 0.25) !important;
+    }
+    body.light-theme #qiraat-modal-tbody tr {
+      border-bottom: 1px solid #f1f5f9 !important;
+    }
+    body.light-theme #qiraat-modal-tbody tr:hover {
+      background: #f8fafc !important;
+    }
+    body.light-theme #qiraat-modal-tbody tr td b {
+      color: #0f172a !important;
+    }
+    body.light-theme #qiraat-modal-tbody tr td div {
+      color: #64748b;
+    }
+
+  </style>
+</head>
+<body class="light-theme">
+
+  <!-- Top Header (Exact Hadith Sanad Schema Header) -->
+  <header>
+    <div class="header-content">
+      <div class="logo-area">
+        <a href="../portal/index.html" class="btn-portal-back" title="العودة إلى البوابة الرئيسية">
+          <span>🏠 الرئيسية</span>
+        </a>
+        <div class="logo-icon">📜</div>
+        <div class="title-text">
+          <h1>أطلس أسانيد القراءات العشر الكبرى • النشر في القراءات العشر</h1>
+          <p>
+            <span>الهرمية الأفقية: رسول الله ﷺ (يمين) ➔ الصحابة ➔ التابعون ➔ القراء العشرة ➔ الرواة ➔ الطرق (يسار)</span>
+          </p>
+        </div>
+      </div>
+      <div class="stats-pills">
+        <div class="pill">
+          <span>📖 القراءات العشر:</span>
+          <b>10 قراءات متواترة</b>
+        </div>
+        <div class="pill">
+          <span>👥 أئمة القراء:</span>
+          <b>10 أئمة أعلام</b>
+        </div>
+        <div class="pill">
+          <span>📜 الرواة المشهورون:</span>
+          <b>20 راوياً</b>
+        </div>
+        <div class="pill">
+          <span>🔗 أمهات الطرق:</span>
+          <b>40 طريقاً نشرياً</b>
+        </div>
+        <button class="btn btn-gold" onclick="openQiraatNarratorsModal()" title="فهرس جميع رجال القراءات ومطابقتهم في صحيح البخاري">
+          📋 فهرس رجال القراءات (92 علماً)
+        </button>
+        <button class="btn btn-gold" onclick="openReportModal()">
+          📑 تقرير التوثيق العلمي للوثائق
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controls & Filters Bar (Exact Hadith Sanad Controls) -->
+  <div class="controls-bar">
+    <!-- Panel Hide/Show Controls -->
+    <div class="filter-group">
+      <button class="btn" id="btn-toggle-right-panel" onclick="toggleRightSidebar()" title="إخفاء / إظهار القائمة اليمنى (القراء والرواة)">
+        <span>▣</span>
+        <span id="txt-toggle-right">إخفاء اليمين</span>
+      </button>
+    </div>
+
+    <!-- 10 Readers Selector -->
+    <div class="filter-group">
+      <label for="reader-select">القراءة (10):</label>
+      <select id="reader-select" onchange="onReaderFilterChange(this.value)" style="max-width: 250px;">
+        <option value="all">🌟 المخطط العام الشامل (جميع القراءات العشر)</option>
+        <option value="nafi">1. قراءة نافع المدني (قالون وورش)</option>
+        <option value="ibn_kathir">2. قراءة ابن كثير المكي (البزي وقنبل)</option>
+        <option value="abu_amr">3. قراءة أبي عمرو البصري (الدوري والسوسي)</option>
+        <option value="ibn_aamir">4. قراءة ابن عامر الشامي (هشام وابن ذكوان)</option>
+        <option value="asim">5. قراءة عاصم الكوفي (شعبة وحفص)</option>
+        <option value="hamzah">6. قراءة حمزة الكوفي (خلف وخلاد)</option>
+        <option value="kisai">7. قراءة الكسائي الكوفي (أبو الحارث والدوري)</option>
+        <option value="abu_jafar">8. قراءة أبي جعفر المدني (ابن وردان وابن جماز)</option>
+        <option value="yaqoob">9. قراءة يعقوب الحضرمي (رويس وروح)</option>
+        <option value="khalaf_ashir">10. قراءة خلف العاشر (إسحاق وإدريس)</option>
+      </select>
+    </div>
+
+    <!-- Search Box -->
+    <div class="filter-group">
+      <div class="adv-search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="بحث في أسماء القراء والرواة والطرق..." oninput="onSearchInput(this.value)">
+      </div>
+    </div>
+
+    <!-- Layout & Actions -->
+    <div class="filter-group">
+      <button class="btn btn-active" id="btn-layout-rl" onclick="switchLayoutMode('horizontal-rl')" title="تخطيط هرمي أفقي من اليمين (النبي ﷺ) إلى اليسار (الطرق)">
+        🏛️ أفقي
+      </button>
+      <button class="btn" id="btn-layout-ud" onclick="switchLayoutMode('vertical-ud')" title="تخطيط هرمي رأسي من أعلى لأسفل">
+        🏛️ رأسي
+      </button>
+      <button class="btn" id="btn-layout-physics" onclick="switchLayoutMode('physics')" title="تخطيط شبكي حر">
+        ⚛️ حر
+      </button>
+      <button class="btn" onclick="resetGraphView()" title="ملاءمة الشاشة">
+        🎯 ملاءمة
+      </button>
+      <button class="btn" id="theme-toggle-btn" onclick="toggleTheme()" title="تبديل المظهر إلى الوضع الداكن">
+        <span id="theme-toggle-icon">🌙</span>
+        <span id="theme-toggle-text">الوضع الداكن</span>
+      </button>
+      <button class="btn" id="btn-toggle-left-panel" onclick="toggleLeftInspector()" title="إخفاء / إظهار اللوحة اليسرى (تفاصيل الراوي والسند)">
+        <span>▣</span>
+        <span id="txt-toggle-left">إخفاء اليسار</span>
+      </button>
+    </div>
+  </div>
+  <p class="ux-hint">اختر قراءة من العشر أو ابحث عن قارئ أو راوٍ أو طريق. انقر الاسم في المخطط لعرض ترجمته وموضع السند في كتاب النشر، ومعرفة إن كان مذكوراً في صحيح البخاري. التخطيط الأفقي والرأسي والحر والفهرس والتقرير تبقى كلها في الشريط.</p>
+
+  <!-- Main Workspace -->
+  <div class="main-workspace">
+    
+    <!-- Left Sidebar (Physical Right in RTL): Readers & Narrators List -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div class="sidebar-tabs">
+        <div class="sidebar-tab active" id="tab-btn-readers" onclick="switchSidebarTab('tab-readers', this)">
+          📖 القراء العشرة
+        </div>
+        <div class="sidebar-tab" id="tab-btn-legend" onclick="switchSidebarTab('tab-legend', this)">
+          🎨 الطبقات والألوان
+        </div>
+      </div>
+
+      <!-- Tab: Readers List -->
+      <div id="tab-readers" class="tab-pane active">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Tab: Legend -->
+      <div id="tab-legend" class="tab-pane">
+        <div class="qiraat-card" style="border-right: 4px solid #10b981;">
+          <div class="qiraat-card-title"><span>الحضرة النبوية المشرفة ﷺ</span> <span class="qiraat-badge" style="background:#065f46; color:#fff;">مقام الوحي</span></div>
+          <div class="qiraat-card-sub">منبع القراءات ومنه تلقى الصحابة الكرام أحرف القرآن وسماعه.</div>
+        </div>
+        <div class="qiraat-card" style="border-right: 4px solid #047857;">
+          <div class="qiraat-card-title"><span>أكابر الصحابة رضي الله عنهم</span> <span class="qiraat-badge" style="background:#047857; color:#fff;">الطبقة 1</span></div>
+          <div class="qiraat-card-sub">عثمان، علي، أُبي، ابن مسعود، زيد، أبو موسى، أبو الدرداء.</div>
+        </div>
+        <div class="qiraat-card" style="border-right: 4px solid #0284c7;">
+          <div class="qiraat-card-title"><span>أئمة التابعين (شيوخ القراء)</span> <span class="qiraat-badge" style="background:#0284c7; color:#fff;">الطبقة 2</span></div>
+          <div class="qiraat-card-sub">أبو عبد الرحمن السلمي، زر بن حبيش، الأعرج، مجاهد، شيبة...</div>
+        </div>
+        <div class="qiraat-card" style="border-right: 4px solid #7c3aed;">
+          <div class="qiraat-card-title"><span>الأئمة القراء العشرة</span> <span class="qiraat-badge" style="background:#7c3aed; color:#fff;">الطبقة 3</span></div>
+          <div class="qiraat-card-sub">الأئمة العشرة الذين اجتمعت الأمة على تواتر قراءاتهم.</div>
+        </div>
+        <div class="qiraat-card" style="border-right: 4px solid #d97706;">
+          <div class="qiraat-card-title"><span>الرواة العشرون المشهورون</span> <span class="qiraat-badge" style="background:#d97706; color:#fff;">الطبقة 4</span></div>
+          <div class="qiraat-card-sub">راويان اثنان لكل إمام من القراء العشرة.</div>
+        </div>
+        <div class="qiraat-card" style="border-right: 4px solid #dc2626;">
+          <div class="qiraat-card-title"><span>أمهات الطرق النشرية (40 طريقاً)</span> <span class="qiraat-badge" style="background:#dc2626; color:#fff;">الطبقة 5</span></div>
+          <div class="qiraat-card-sub">طريقان لكل راوٍ وهي عمدة كتاب «النشر في القراءات العشر».</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Graph Viewport -->
+    <main class="graph-viewport">
+      
+      <!-- Stage Indicator Bar: Right (Prophet) to Left (Routes) -->
+      <div class="stage-indicator-bar" id="stage-indicator-bar">
+        <div class="stage-item">
+          <span class="stage-pill" style="background: #dc2626;">أمهات الطرق النشرية (40)</span>
+        </div>
+        <div class="stage-arrow">◀</div>
+        <div class="stage-item">
+          <span class="stage-pill" style="background: #d97706;">الرواة العشرون</span>
+        </div>
+        <div class="stage-arrow">◀</div>
+        <div class="stage-item">
+          <span class="stage-pill" style="background: #7c3aed;">الأئمة القراء العشرة</span>
+        </div>
+        <div class="stage-arrow">◀</div>
+        <div class="stage-item">
+          <span class="stage-pill" style="background: #0284c7;">أئمة التابعين (الشيوخ)</span>
+        </div>
+        <div class="stage-arrow">◀</div>
+        <div class="stage-item">
+          <span class="stage-pill" style="background: #047857;">الصحابة الكرام</span>
+        </div>
+        <div class="stage-arrow">◀</div>
+        <div class="stage-item">
+          <span class="stage-pill" style="background: #10b981; box-shadow: 0 0 10px #10b981;">✨ رسول الله ﷺ (المصدر)</span>
+        </div>
+      </div>
+
+      <!-- Edge Toggle Handles -->
+      <div class="panel-edge-toggle edge-right" id="edge-toggle-right" onclick="toggleRightSidebar()" title="إخفاء / إظهار اللوحة اليمنى">
+        <span id="edge-icon-right">❯</span>
+      </div>
+      <div class="panel-edge-toggle edge-left" id="edge-toggle-left" onclick="toggleLeftInspector()" title="إخفاء / إظهار اللوحة اليسرى">
+        <span id="edge-icon-left">❮</span>
+      </div>
+
+      <div id="network-canvas"></div>
+
+      <!-- Floating Controls -->
+      <div class="graph-hud">
+        <button class="hud-btn" onclick="zoomGraph(1.2)" title="تكبير">+</button>
+        <button class="hud-btn" onclick="zoomGraph(0.8)" title="تصغير">-</button>
+        <button class="hud-btn" onclick="resetGraphView()" title="ملاءمة الشاشة">⛶</button>
+        <button class="hud-btn" onclick="toggleBothPanels()" title="توسيع الشاشة">↔</button>
+      </div>
+    </main>
+
+    <!-- Right Inspector (Physical Left in RTL): Details & Chain Inspection -->
+    <aside class="right-inspector" id="right-inspector">
+      <div class="inspector-header">
+        <h3 id="inspector-title"><span>👤 بطاقة الراوي وسند القراءة</span></h3>
+        <button class="btn" style="padding: 2px 8px; font-size: 11px;" onclick="toggleLeftInspector()">✕</button>
+      </div>
+
+      <div class="inspector-body" id="inspector-content">
+        <div style="text-align: center; padding: 40px 10px; color: var(--text-muted);">
+          <div style="font-size: 36px; margin-bottom: 10px;">📜</div>
+          <p><b>انقر على أي قارئ، راوٍ، أو طريق</b> في المخطط لعرض بطاقته التوثيقية وسنده المتصل وإحالات كتاب النشر.</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Detailed Scientific Documentation Report Modal -->
+  <div class="report-modal" id="report-modal" onclick="if(event.target===this) closeReportModal()">
+    <div class="report-content">
+      <div class="report-header">
+        <h2>📑 تقرير الدراسة والتحليل الأكاديمي للوثائق الأربع (Q1 - Q4)</h2>
+        <button class="btn" style="padding: 2px 8px;" onclick="closeReportModal()">✕</button>
+      </div>
+      <div class="report-body">
+        <h3>1. توصيف المادة المصدرية (وثائق النشر في القراءات العشر):</h3>
+        <p>تتألف المجموعة المودعة في مجلد <code>\Qiraat</code> من أربع وثائق أصلية تمثل النسخة الكاملة والمعتمدة من كتاب <b>«النشر في القراءات العشر»</b> لشيخ الإقراء الإمام شمس الدين محمد بن محمد بن الجزري (ت 833 هـ)، بتحقيق وتصحيح شيخ عموم المقارئ المصرية الأسبق الأستاذ علي محمد الضباع:</p>
+        <ul>
+          <li><b>Q1.pdf (صفحة واحدة):</b> صفحة الغلاف الرسمية للطبعة المصورة المعتمدة.</li>
+          <li><b>Q2.pdf (8 صفحات):</b> مقدمة التصدير والترجمة للإمام ابن الجزري بقلم المحقق الشيخ علي محمد الضباع.</li>
+          <li><b>Q3.pdf (510 صفحات):</b> المجلد الأول الكامل، ويتضمن مقدمات الأسانيد، تراجم القراء العشرة ورواتهم العشرين، وباب ذكر إسناد العشر من الطرق والروايات، وأبواب أصول القراءات.</li>
+          <li><b>Q4.pdf (475 صفحة):</b> المجلد الثاني الكامل، ويتضمن فرش الحروف من سورة البقرة إلى سورة الناس، وباب التكبير، وأسانيد الختم.</li>
+        </ul>
+
+        <h3>2. المنهجية العلمية والتطابق مع نموذج صحيح البخاري:</h3>
+        <ul>
+          <li><b>الهرمية الأفقية المنضبطة:</b> انسياب السند القرآني من اليمين (النبي ﷺ) عبر الصحابة والتابعين وصولاً إلى القراء ورواتهم وطرقهم بيسار الشاشة.</li>
+          <li><b>البطاقات التفصيلية:</b> عرض ترجمة كل علم، طبقته، سنة وفاته، مدينته، شيوخه، وتخريج الصفحات الدقيق في الوثيقة <code>Q3.pdf</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let network = null;
+    let nodesDataSet = null;
+    let edgesDataSet = null;
+    let allRawNodes = [];
+    let allRawEdges = [];
+    let currentLayout = 'horizontal-rl';
+    let currentTheme = localStorage.getItem('qiraat_theme') || 'light';
+    let currentReaderFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildGraphData();
+      renderSidebarReaders();
+      applyTheme(currentTheme);
+    });
+
+    // Populate Readers in Left Sidebar
+    function renderSidebarReaders() {
+      const container = document.getElementById('tab-readers');
+      if (!container || !window.QIRAAT_DATA) return;
+
+      let html = '';
+      window.QIRAAT_DATA.readers.forEach(r => {
+        const narratorsStr = r.narrators.map(n => n.shortName).join(' • ');
+        html += `
+          <div class="qiraat-card" id="qcard-${r.id}" onclick="onReaderCardClick('${r.id}')" style="border-right: 4px solid ${r.color};">
+            <div class="qiraat-card-title">
+              <span>${r.number}. ${r.shortName}</span>
+              <span class="qiraat-badge" style="background: ${r.color}22; color: ${r.color}; border: 1px solid ${r.color}55;">${r.death}</span>
+            </div>
+            <div class="qiraat-card-sub">
+              <div><b>الرواة:</b> ${narratorsStr}</div>
+              <div style="font-size: 10.5px; margin-top: 2px;">📍 ${r.city}</div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // Build Graph Data from QIRAAT_DATA
+    function buildGraphData() {
+      const data = window.QIRAAT_DATA;
+      if (!data) return;
+
+      allRawNodes = [];
+      allRawEdges = [];
+
+      // Level 0: Prophet
+      allRawNodes.push({
+        id: data.prophet.id,
+        name_ar: data.prophet.name,
+        display_ar: data.prophet.name,
+        tabaqah_level: 0,
+        tabaqah_label_ar: 'مقام الوحي والنبوة',
+        color: '#10b981',
+        death: '11 هـ',
+        city: 'المدينة المنورة',
+        bio: 'منبع الوحي القرآني ومنه تلقى الصحابة الكرام حروف القرآن وقراءاته مشافهة وعرضاً وسماعاً.',
+        sourceRef: 'Q3.pdf - ج 1، خطبة الكتاب ص 2-10'
+      });
+
+      // Level 1: Sahaba
+      data.sahaba.forEach(s => {
+        allRawNodes.push({
+          id: s.id,
+          name_ar: s.name,
+          display_ar: s.name.replace(' رضي الله عنه', ''),
+          tabaqah_level: 1,
+          tabaqah_label_ar: 'الصحابة الكرام',
+          color: '#047857',
+          death: s.death,
+          city: 'المدينة / الكوفة / الشام',
+          bio: `${s.title}. عُرضت عليه قراءات القرآن ونقلها إلى أئمة التابعين بالأمصار الإسلامية.`,
+          sourceRef: s.sourceRef
+        });
+
+        allRawEdges.push({
+          id: `e_${data.prophet.id}_${s.id}`,
+          from: data.prophet.id,
+          to: s.id,
+          color: '#10b981',
+          width: 2.5
+        });
+      });
+
+      // Level 2: Tabieen
+      data.tabieen.forEach(t => {
+        allRawNodes.push({
+          id: t.id,
+          name_ar: t.name,
+          display_ar: t.name,
+          tabaqah_level: 2,
+          tabaqah_label_ar: 'أئمة التابعين (الشيوخ)',
+          color: '#0284c7',
+          death: 'من التابعين',
+          city: t.city,
+          bio: `${t.role} بمدينة ${t.city}. أخذ القراءة عن أكابر الصحابة وأورثها للقراء الأئمة.`,
+          sourceRef: t.sourceRef
+        });
+
+        t.teachers.forEach(teachId => {
+          // If teacher is Sahabi or another Reader
+          allRawEdges.push({
+            id: `e_${teachId}_${t.id}`,
+            from: teachId,
+            to: t.id,
+            color: '#0284c7',
+            width: 2
+          });
+        });
+      });
+
+      // Level 3, 4, 5: Readers, Narrators, Routes
+      data.readers.forEach(r => {
+        // Reader Node
+        allRawNodes.push({
+          id: r.id,
+          readerId: r.id,
+          name_ar: r.name,
+          display_ar: `الإمام ${r.shortName}`,
+          tabaqah_level: 3,
+          tabaqah_label_ar: `الإمام رقم (${r.number}) من القراء العشرة`,
+          color: r.color,
+          death: r.death,
+          city: r.city,
+          bio: r.bio,
+          teachers: r.teachers,
+          sourceRef: r.sourceRef
+        });
+
+        // Connect to teachers
+        if (r.id === 'asim') {
+          allRawEdges.push({ id: 'e_sulami_asim', from: 'sulami', to: 'asim', color: r.color, width: 2.2 });
+          allRawEdges.push({ id: 'e_zirr_asim', from: 'zirr', to: 'asim', color: r.color, width: 2 });
+        } else if (r.id === 'nafi') {
+          allRawEdges.push({ id: 'e_aaraj_nafi', from: 'aaraj', to: 'nafi', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_shaybah_nafi', from: 'shaybah', to: 'nafi', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_muslim_nafi', from: 'muslim_jundab', to: 'nafi', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_yazid_nafi', from: 'yazid_ruman', to: 'nafi', color: r.color, width: 2 });
+        } else if (r.id === 'ibn_kathir') {
+          allRawEdges.push({ id: 'e_mujahid_ibnkathir', from: 'mujahid', to: 'ibn_kathir', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_dirbas_ibnkathir', from: 'dirbas', to: 'ibn_kathir', color: r.color, width: 2 });
+        } else if (r.id === 'abu_amr') {
+          allRawEdges.push({ id: 'e_mujahid_abuamr', from: 'mujahid', to: 'abu_amr', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_hasan_abuamr', from: 'hasan_basri', to: 'abu_amr', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_yahya_abuamr', from: 'yahya_yamar', to: 'abu_amr', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_nasr_abuamr', from: 'nasr_asim', to: 'abu_amr', color: r.color, width: 2 });
+        } else if (r.id === 'ibn_aamir') {
+          allRawEdges.push({ id: 'e_mughirah_ibnaamir', from: 'mughirah', to: 'ibn_aamir', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_abudarda_ibnaamir', from: 'abu_darda', to: 'ibn_aamir', color: r.color, width: 2 });
+        } else if (r.id === 'abu_jafar') {
+          allRawEdges.push({ id: 'e_zaid_abujafar', from: 'zaid', to: 'abu_jafar', color: r.color, width: 2 });
+        } else if (r.id === 'hamzah') {
+          allRawEdges.push({ id: 'e_sulami_hamzah', from: 'sulami', to: 'hamzah', color: r.color, width: 2 });
+          allRawEdges.push({ id: 'e_zirr_hamzah', from: 'zirr', to: 'hamzah', color: r.color, width: 2 });
+        } else if (r.id === 'kisai') {
+          allRawEdges.push({ id: 'e_hamzah_kisai_direct', from: 'hamzah', to: 'kisai', color: r.color, width: 2.2 });
+          allRawEdges.push({ id: 'e_sulami_kisai', from: 'sulami', to: 'kisai', color: r.color, width: 2 });
+        } else if (r.id === 'yaqoob') {
+          allRawEdges.push({ id: 'e_sallam_yaqoob', from: 'sallam', to: 'yaqoob', color: r.color, width: 2.2 });
+          allRawEdges.push({ id: 'e_abuamr_yaqoob', from: 'abu_amr', to: 'yaqoob', color: r.color, width: 2.2 });
+        } else if (r.id === 'khalaf_ashir') {
+          allRawEdges.push({ id: 'e_sulaym_khalaf', from: 'sulaym', to: 'khalaf_ashir', color: r.color, width: 2.2 });
+          allRawEdges.push({ id: 'e_hamzah_khalaf_direct', from: 'hamzah', to: 'khalaf_ashir', color: r.color, width: 2.2 });
+        }
+
+        // Narrators (Level 4)
+        r.narrators.forEach(n => {
+          allRawNodes.push({
+            id: n.id,
+            readerId: r.id,
+            name_ar: n.name,
+            display_ar: `الراوي: ${n.shortName}`,
+            tabaqah_level: 4,
+            tabaqah_label_ar: `راوٍ عن الإمام ${r.shortName}`,
+            color: '#d97706',
+            death: n.death,
+            city: r.city,
+            bio: n.bio,
+            sourceRef: `Q3.pdf - ج 1، باب تراجم الرواة وطرقهم`
+          });
+
+          allRawEdges.push({
+            id: `e_${r.id}_${n.id}`,
+            from: r.id,
+            to: n.id,
+            color: r.color,
+            width: 2.2
+          });
+
+          // Routes (Level 5)
+          n.routes.forEach(rt => {
+            allRawNodes.push({
+              id: rt.id,
+              readerId: r.id,
+              name_ar: rt.name,
+              display_ar: rt.name,
+              tabaqah_level: 5,
+              tabaqah_label_ar: `طريق رواية ${n.shortName}`,
+              color: '#dc2626',
+              death: 'من الطرق النشرية',
+              city: 'بغداد / مصر / الشام / الحجاز',
+              bio: `أحد أمهات الطرق الأربعين في كتاب النشر التي تفرعت عنها 980 طريقاً بأسانيد ابن الجزري المتصلة.`,
+              sourceRef: rt.ref
+            });
+
+            allRawEdges.push({
+              id: `e_${n.id}_${rt.id}`,
+              from: n.id,
+              to: rt.id,
+              color: '#dc2626',
+              width: 1.8
+            });
+          });
+        });
+      });
+
+      // Cross Connections & Scholarly Influences documented in An-Nashr
+      allRawEdges.push({ id: 'e_abujafar_nafi', from: 'abu_jafar', to: 'nafi', color: '#f59e0b', width: 2, dashes: true });
+    }
+
+    // Node Placement matching Hadith Schema
+    function computeNodeCoords(n, layoutType = currentLayout, activeNodesList = allRawNodes) {
+      const lvl = n.tabaqah_level || 0;
+      const sameLevel = activeNodesList.filter(x => (x.tabaqah_level || 0) === lvl);
+      const count = sameLevel.length;
+      const idx = sameLevel.findIndex(x => x.id === n.id);
+      const posIndex = idx >= 0 ? idx : 0;
+
+      if (layoutType === 'horizontal-rl') {
+        // Horizontal RTL: Level 0 (Prophet) on Far Right (+1000), Level 5 (Routes) on Left (-1000)
+        const colX = (2.5 - lvl) * 380;
+        const totalSpanY = Math.max(1600, count * 105);
+        const stepY = count <= 1 ? 0 : totalSpanY / Math.max(count - 1, 1);
+        const actualSpanY = (count - 1) * stepY;
+        const rowY = count <= 1 ? 0 : Math.round(-actualSpanY / 2 + posIndex * stepY);
+        return { x: colX, y: rowY, fixed: { x: true, y: true } };
+      }
+
+      if (layoutType === 'vertical-ud') {
+        const vSep = 260;
+        const totalW = Math.max(1600, count * 220);
+        const hStep = count <= 1 ? 0 : totalW / Math.max(count - 1, 1);
+        const actualW = (count - 1) * hStep;
+        return {
+          x: count <= 1 ? 0 : Math.round(-actualW / 2 + posIndex * hStep),
+          y: Math.round((lvl - 2.5) * vSep),
+          fixed: { x: true, y: true }
+        };
+      }
+
+      return { fixed: { x: false, y: false } };
+    }
+
+    // Build Node Object for Vis.js (Exact styling of Hadith nodes)
+    function buildVisNode(n, activeNodesList) {
+      const isLight = currentTheme === 'light';
+      let bg = isLight ? '#ffffff' : '#0f172a';
+      let fontColor = isLight ? '#111b2b' : '#ffffff';
+      let borderColor = n.color || '#b38022';
+      let borderWidth = 2.5;
+
+      if (n.id === 'prophet') {
+        bg = isLight ? '#144d3b' : '#064e3b';
+        borderColor = isLight ? '#1e6b52' : '#34d399';
+        fontColor = '#ffffff';
+        borderWidth = 3.5;
+      }
+
+      const coords = computeNodeCoords(n, currentLayout, activeNodesList);
+
+      return {
+        id: n.id,
+        label: `<b>${n.display_ar}</b>\n<i>[ ${n.tabaqah_label_ar} ]</i>`,
+        title: `<b>${n.name_ar}</b><br>${n.tabaqah_label_ar}<br>الوفاة: ${n.death} • ${n.city}`,
+        x: coords.x,
+        y: coords.y,
+        fixed: coords.fixed,
+        shape: 'box',
+        widthConstraint: { minimum: 190, maximum: 230 },
+        margin: { top: 9, bottom: 9, left: 12, right: 12 },
+        shapeProperties: { borderRadius: 8 },
+        color: {
+          background: bg,
+          border: borderColor,
+          highlight: { background: isLight ? '#fffbeb' : '#1e293b', border: '#f59e0b' },
+          hover: { background: isLight ? '#f8fafc' : '#1e293b', border: '#f59e0b' }
+        },
+        borderWidth: borderWidth,
+        font: {
+          color: fontColor,
+          size: 13,
+          face: 'Cairo, Tahoma, sans-serif',
+          multi: 'html',
+          bold: { color: fontColor, size: 13.5, face: 'Cairo, Tahoma, sans-serif' },
+          ital: { color: isLight ? '#8c6010' : '#fbbf24', size: 10.5, face: 'Cairo, Tahoma, sans-serif', mod: 'normal' }
+        },
+        level: n.tabaqah_level,
+        shadow: {
+          enabled: true,
+          color: isLight ? 'rgba(44, 34, 18, 0.10)' : 'rgba(0,0,0,0.55)',
+          size: 6,
+          x: 2,
+          y: 2
+        }
+      };
+    }
+
+    // Initialize Network
+    // Get all connected nodes for a specific Qira'ah (Ancestors up to Prophet + Descendants down to Routes)
+    function getIsolatedChainNodeIds(targetReaderId) {
+      const activeIds = new Set();
+      activeIds.add(targetReaderId);
+
+      // 1. Descendants: Narrators and Routes belonging to this reader
+      allRawNodes.filter(n => n.readerId === targetReaderId).forEach(n => activeIds.add(n.id));
+
+      // 2. Ancestors: Trace backwards from targetReaderId to find all teachers up to Prophet
+      const queue = [targetReaderId];
+      const visited = new Set([targetReaderId]);
+
+      while (queue.length > 0) {
+        const currId = queue.shift();
+        allRawEdges.forEach(e => {
+          if (e.to === currId && !visited.has(e.from)) {
+            visited.add(e.from);
+            activeIds.add(e.from);
+            queue.push(e.from);
+          }
+        });
+      }
+
+      return activeIds;
+    }
+
+    function initNetwork() {
+      const container = document.getElementById('network-canvas');
+      
+      let filteredRawNodes = [];
+      if (currentReaderFilter === 'all') {
+        filteredRawNodes = allRawNodes;
+      } else {
+        const allowedIds = getIsolatedChainNodeIds(currentReaderFilter);
+        filteredRawNodes = allRawNodes.filter(n => allowedIds.has(n.id));
+      }
+
+      const activeIds = new Set(filteredRawNodes.map(n => n.id));
+      const filteredRawEdges = allRawEdges.filter(e => activeIds.has(e.from) && activeIds.has(e.to));
+
+      const visNodes = filteredRawNodes.map(n => buildVisNode(n, filteredRawNodes));
+      const visEdges = filteredRawEdges.map(e => ({
+        id: e.id,
+        from: e.from,
+        to: e.to,
+        color: { color: e.color || '#334155', highlight: '#f59e0b', hover: '#fbbf24' },
+        width: e.width || 2,
+        dashes: e.dashes || false,
+        arrows: { to: { enabled: true, scaleFactor: 0.6 } },
+        smooth: {
+          type: 'cubicBezier',
+          forceDirection: currentLayout === 'vertical-ud' ? 'vertical' : 'horizontal',
+          roundness: 0.4
+        }
+      }));
+
+      nodesDataSet = new vis.DataSet(visNodes);
+      edgesDataSet = new vis.DataSet(visEdges);
+
+      const options = {
+        layout: { hierarchical: { enabled: false } },
+        physics: { enabled: currentLayout === 'physics' },
+        interaction: { hover: true, tooltipDelay: 120, keyboard: true }
+      };
+
+      network = new vis.Network(container, { nodes: nodesDataSet, edges: edgesDataSet }, options);
+
+      network.on('click', params => {
+        if (params.nodes.length > 0) {
+          const nodeId = params.nodes[0];
+          ensureLeftInspectorVisible();
+          showNodeDetails(nodeId);
+        }
+      });
+
+      setTimeout(() => network.fit({ animation: { duration: 600 } }), 200);
+    }
+
+    // Show Details in Right Inspector
+    function showNodeDetails(nodeId) {
+      const node = allRawNodes.find(n => n.id === nodeId);
+      if (!node) return;
+
+      const title = document.getElementById('inspector-title');
+      const body = document.getElementById('inspector-content');
+
+      title.innerHTML = `<span>👤 ترجمة وتوثيق: ${node.display_ar}</span>`;
+
+      body.innerHTML = `
+        <div class="narrator-avatar-box">
+          <div class="narrator-level-badge" style="background: ${node.color};">
+            ${node.tabaqah_label_ar}
+          </div>
+          <div class="narrator-main-name">${node.name_ar}</div>
+          <div style="font-size: 12px; color: var(--gold-light);">المذهب والرواية: القراءات العشر الكبرى</div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-box-label">سنة الوفاة</div>
+            <div class="meta-box-value">${node.death}</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-box-label">المدينة / الإقامة</div>
+            <div class="meta-box-value">${node.city}</div>
+          </div>
+        </div>
+
+        <div class="narrator-bio-section">
+          <b>الترجمة والمنزلة في علم القراءات:</b>
+          ${node.bio}
+        </div>
+
+        ${node.teachers ? `
+          <div class="meta-box">
+            <div class="meta-box-label" style="font-weight: 700; color: var(--gold-light); margin-bottom: 6px;">أكابر الشيوخ في التلقي والإسناد:</div>
+            <ul style="margin-right: 18px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
+              ${node.teachers.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        <div class="source-box">
+          <div style="font-weight: 700; margin-bottom: 4px;">📖 المرجع في وثائق كتاب النشر (Q1 - Q4):</div>
+          <div>${node.sourceRef}</div>
+        </div>
+      `;
+    }
+
+    // Switch Layout Mode
+    function switchLayoutMode(type) {
+      currentLayout = type;
+      document.getElementById('btn-layout-rl').className = `btn ${type === 'horizontal-rl' ? 'btn-active' : ''}`;
+      document.getElementById('btn-layout-ud').className = `btn ${type === 'vertical-ud' ? 'btn-active' : ''}`;
+      document.getElementById('btn-layout-physics').className = `btn ${type === 'physics' ? 'btn-active' : ''}`;
+
+      const banner = document.getElementById('stage-indicator-bar');
+      if (banner) banner.style.display = type === 'horizontal-rl' ? 'flex' : 'none';
+
+      initNetwork();
+    }
+
+    // Filter Readers
+    function onReaderFilterChange(readerId) {
+      currentReaderFilter = readerId;
+      document.querySelectorAll('.qiraat-card').forEach(c => c.classList.remove('selected'));
+      const activeCard = document.getElementById(`qcard-${readerId}`);
+      if (activeCard) activeCard.classList.add('selected');
+      initNetwork();
+    }
+
+    function onReaderCardClick(readerId) {
+      document.getElementById('reader-select').value = readerId;
+      onReaderFilterChange(readerId);
+    }
+
+    // Search
+    function onSearchInput(query) {
+      if (!query || !query.trim()) return;
+      const q = query.trim().toLowerCase();
+      const match = allRawNodes.find(n => n.name_ar.toLowerCase().includes(q) || n.display_ar.toLowerCase().includes(q));
+      if (match && network) {
+        network.focus(match.id, { scale: 1.25, animation: { duration: 600 } });
+        network.selectNodes([match.id]);
+        ensureLeftInspectorVisible();
+        showNodeDetails(match.id);
+      }
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('qiraat_theme', currentTheme);
+      applyTheme(currentTheme);
+    }
+
+    function applyTheme(theme) {
+      document.body.className = theme === 'light' ? 'light-theme' : '';
+      const icon = document.getElementById('theme-toggle-icon');
+      const text = document.getElementById('theme-toggle-text');
+      if (icon) icon.textContent = theme === 'light' ? '🌙' : '☀️';
+      if (text) text.textContent = theme === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح';
+      initNetwork();
+    }
+
+    // Zoom & Pan
+    function zoomGraph(factor) {
+      if (network) {
+        const scale = network.getScale();
+        network.moveTo({ scale: scale * factor, animation: { duration: 300 } });
+      }
+    }
+
+    function resetGraphView() {
+      if (network) network.fit({ animation: { duration: 500 } });
+    }
+
+    // Panels Toggle
+    function toggleRightSidebar() {
+      const p = document.getElementById('left-sidebar');
+      p.classList.toggle('collapsed');
+      const isCollapsed = p.classList.contains('collapsed');
+      document.getElementById('txt-toggle-right').textContent = isCollapsed ? 'إظهار اليمين' : 'إخفاء اليمين';
+      document.getElementById('edge-icon-right').textContent = isCollapsed ? '❮' : '❯';
+    }
+
+    function toggleLeftInspector() {
+      const p = document.getElementById('right-inspector');
+      p.classList.toggle('collapsed');
+      const isCollapsed = p.classList.contains('collapsed');
+      document.getElementById('txt-toggle-left').textContent = isCollapsed ? 'إظهار اليسار' : 'إخفاء اليسار';
+      document.getElementById('edge-icon-left').textContent = isCollapsed ? '❯' : '❮';
+    }
+
+    function ensureLeftInspectorVisible() {
+      const p = document.getElementById('right-inspector');
+      if (p.classList.contains('collapsed')) {
+        toggleLeftInspector();
+      }
+    }
+
+    function toggleBothPanels() {
+      const p1 = document.getElementById('left-sidebar');
+      const p2 = document.getElementById('right-inspector');
+      const shouldCollapse = !p1.classList.contains('collapsed') || !p2.classList.contains('collapsed');
+      p1.classList.toggle('collapsed', shouldCollapse);
+      p2.classList.toggle('collapsed', shouldCollapse);
+    }
+
+    function switchSidebarTab(tabId, el) {
+      document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) targetPane.classList.add('active');
+    }
+
+    // Modal
+    function openReportModal() {
+      document.getElementById('report-modal').classList.add('open');
+    }
+
+    function closeReportModal() {
+      document.getElementById('report-modal').classList.remove('open');
+    }
+  
+    // ----------------------------------------------------
+    // Qira'at Narrators & Bukhari Cross-Reference Modal Logic
+    // ----------------------------------------------------
+    let qiraatModalList = [];
+    let qiraatFilteredList = [];
+    let qiraatSortCol = 'level';
+    let qiraatSortAsc = true;
+
+    function openQiraatNarratorsModal() {
+      qiraatModalList = window.QIRAAT_ALL_NARRATORS || [];
+      const modal = document.getElementById('qiraat-narrators-modal');
+      modal.style.display = 'flex';
+      onQiraatModalFilterChange();
+    }
+
+    function closeQiraatNarratorsModal() {
+      document.getElementById('qiraat-narrators-modal').style.display = 'none';
+    }
+
+    function filterQiraatModalLevel(lvl) {
+      document.getElementById('qfilter-category').value = String(lvl);
+      onQiraatModalFilterChange();
+    }
+
+    function resetQiraatModalFilters() {
+      document.getElementById('qfilter-name').value = '';
+      document.getElementById('qfilter-category').value = 'all';
+      document.getElementById('qfilter-death').value = '';
+      document.getElementById('qfilter-city').value = '';
+      document.getElementById('qfilter-bukhari').value = 'all';
+      qiraatSortCol = 'level';
+      qiraatSortAsc = true;
+      onQiraatModalFilterChange();
+    }
+
+    function sortQiraatModal(col) {
+      if (qiraatSortCol === col) {
+        qiraatSortAsc = !qiraatSortAsc;
+      } else {
+        qiraatSortCol = col;
+        qiraatSortAsc = (col === 'name' || col === 'category' || col === 'city');
+      }
+      applyQiraatModalSortAndRender();
+    }
+
+    function onQiraatModalFilterChange() {
+      const fName = (document.getElementById('qfilter-name').value || '').trim().toLowerCase();
+      const fCat = document.getElementById('qfilter-category').value;
+      const fDeath = (document.getElementById('qfilter-death').value || '').trim().toLowerCase();
+      const fCity = (document.getElementById('qfilter-city').value || '').trim().toLowerCase();
+      const fBukhari = document.getElementById('qfilter-bukhari').value;
+
+      [1, 2, 3, 4, 5, 'all'].forEach(l => {
+        const btn = document.getElementById(`qbtn-lvl-${l}`);
+        if (btn) btn.classList.toggle('btn-active', fCat === String(l));
+      });
+
+      qiraatFilteredList = qiraatModalList.filter(n => {
+        if (fName && !n.name.toLowerCase().includes(fName) && !n.display.toLowerCase().includes(fName)) return false;
+        if (fCat !== 'all' && String(n.level) !== fCat) return false;
+        if (fDeath && !n.death.toLowerCase().includes(fDeath)) return false;
+        if (fCity && !n.city.toLowerCase().includes(fCity)) return false;
+        if (fBukhari === 'yes' && !n.in_bukhari) return false;
+        if (fBukhari === 'no' && n.in_bukhari) return false;
+        return true;
+      });
+
+      applyQiraatModalSortAndRender();
+    }
+
+    function applyQiraatModalSortAndRender() {
+      qiraatFilteredList.sort((a, b) => {
+        let valA, valB;
+        if (qiraatSortCol === 'level') {
+          valA = a.level; valB = b.level;
+        } else if (qiraatSortCol === 'name') {
+          valA = a.name; valB = b.name;
+        } else if (qiraatSortCol === 'category') {
+          valA = a.category; valB = b.category;
+        } else if (qiraatSortCol === 'death') {
+          valA = parseInt(a.death.replace(/[^0-9]/g, '')) || 9999;
+          valB = parseInt(b.death.replace(/[^0-9]/g, '')) || 9999;
+        } else if (qiraatSortCol === 'city') {
+          valA = a.city; valB = b.city;
+        } else if (qiraatSortCol === 'in_bukhari') {
+          valA = a.in_bukhari ? 1 : 0;
+          valB = b.in_bukhari ? 1 : 0;
+        } else {
+          valA = a.level; valB = b.level;
+        }
+
+        if (typeof valA === 'number' && typeof valB === 'number') {
+          return qiraatSortAsc ? valA - valB : valB - valA;
+        }
+        return qiraatSortAsc ? String(valA).localeCompare(String(valB), 'ar') : String(valB).localeCompare(String(valA), 'ar');
+      });
+
+      renderQiraatModalRows();
+    }
+
+    function renderQiraatModalRows() {
+      const tbody = document.getElementById('qiraat-modal-tbody');
+      tbody.innerHTML = '';
+      document.getElementById('qmodal-count').textContent = `${qiraatFilteredList.length} علماً مطابقاً`;
+
+      if (qiraatFilteredList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--text-muted);">لا توجد نتائج مطابقة</td></tr>`;
+        return;
+      }
+
+      const levelColors = {
+        0: '#10b981',
+        1: '#047857',
+        2: '#0284c7',
+        3: '#7c3aed',
+        4: '#d97706',
+        5: '#dc2626'
+      };
+
+      qiraatFilteredList.forEach(n => {
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
+        const lvlColor = levelColors[n.level] || '#64748b';
+
+        tr.innerHTML = `
+          <td style="padding: 10px 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 15px;">📜</span>
+              <div>
+                <b style="color: var(--text-main); font-size: 13px;">${n.display}</b>
+                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">${n.name}</div>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 10px 8px;">
+            <span class="stage-pill" style="background: ${lvlColor}; font-size: 11px;">${n.category}</span>
+          </td>
+          <td style="padding: 10px 8px; color: var(--gold-light); font-weight: 700;">
+            ${n.death}
+          </td>
+          <td style="padding: 10px 8px; font-size: 11.5px;">
+            ${n.city}
+          </td>
+          <td style="padding: 10px 8px; text-align: center;">
+            ${n.in_bukhari ? `
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                <span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 800;">
+                  <input type="checkbox" checked disabled style="accent-color: #10b981; cursor: default;">
+                  <span>في البخاري</span>
+                </span>
+                <span style="font-size: 9.5px; color: var(--gold-light); font-weight: 700;">(${n.bukhari_info.hadiths} حديثاً)</span>
+              </div>
+            ` : `
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); opacity: 0.5; font-size: 11px;">
+                <input type="checkbox" disabled style="opacity: 0.3; cursor: default;">
+                <span>غير مسند في الصحيح</span>
+              </span>
+            `}
+          </td>
+          <td style="padding: 10px 8px; text-align: center;">
+            <button class="btn btn-gold" style="padding: 4px 8px; font-size: 11px; width: 100%; border-radius: 6px;" onclick="selectQiraatNarratorFromModal('${n.id}')">
+              <span>عرض في المخطط ⬅</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function selectQiraatNarratorFromModal(nodeId) {
+      closeQiraatNarratorsModal();
+      if (network) {
+        network.focus(nodeId, { scale: 1.25, animation: { duration: 600 } });
+        network.selectNodes([nodeId]);
+        ensureLeftInspectorVisible();
+        showNodeDetails(nodeId);
+      }
+    }
+
+  </script>
+
+  <!-- Qira'at Narrators & Bukhari Cross-Reference Modal -->
+  <div class="report-modal" id="qiraat-narrators-modal" style="display:none;" onclick="if(event.target===this) closeQiraatNarratorsModal()">
+    <div class="report-content" style="width: 1200px; max-width: 95vw; height: 85vh;">
+      <div class="report-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h2 style="font-size: 16px; color: var(--gold-light); margin: 0;">
+            📋 فهرس رجال وأسانيد القراءات العشر ومطابقتهم في رجال صحيح البخاري (92 علماً)
+          </h2>
+          <span style="font-size: 11px; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 2px 8px; border-radius: 12px; font-weight: 800;" id="qmodal-count">92 علماً مسجلاً</span>
+        </div>
+        <button class="btn" style="padding: 2px 8px;" onclick="closeQiraatNarratorsModal()">✕</button>
+      </div>
+
+      <!-- Quick Action & Stats Bar -->
+      <div style="padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border-color);">
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">فلترة بالطبقة:</span>
+          <button class="btn" onclick="filterQiraatModalLevel('all')" id="qbtn-lvl-all" style="font-size: 11px; padding: 3px 8px;">الكل</button>
+          <button class="btn" onclick="filterQiraatModalLevel(1)" id="qbtn-lvl-1" style="font-size: 11px; padding: 3px 8px; border-color:#059669; color:#34d399;">الصحابة (7)</button>
+          <button class="btn" onclick="filterQiraatModalLevel(2)" id="qbtn-lvl-2" style="font-size: 11px; padding: 3px 8px; border-color:#0284c7; color:#38bdf8;">التابعون (13)</button>
+          <button class="btn" onclick="filterQiraatModalLevel(3)" id="qbtn-lvl-3" style="font-size: 11px; padding: 3px 8px; border-color:#7c3aed; color:#c084fc;">القراء العشرة (10)</button>
+          <button class="btn" onclick="filterQiraatModalLevel(4)" id="qbtn-lvl-4" style="font-size: 11px; padding: 3px 8px; border-color:#ea580c; color:#fb923c;">الرواة العشرون (20)</button>
+          <button class="btn" onclick="filterQiraatModalLevel(5)" id="qbtn-lvl-5" style="font-size: 11px; padding: 3px 8px; border-color:#dc2626; color:#f87171;">أمهات الطرق (40)</button>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="btn btn-gold" onclick="resetQiraatModalFilters()" style="padding: 4px 10px; font-size: 11px;">
+            <span>🔄 إعادة ضبط الفلاتر</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Body Container -->
+      <div style="flex: 1; overflow-y: auto; padding: 12px 20px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+          <thead>
+            <tr style="background: rgba(15, 23, 42, 0.95); border-bottom: 2px solid var(--border-color); color: var(--gold-light);">
+              <th style="padding: 8px; text-align: right; cursor: pointer;" onclick="sortQiraatModal('name')">الاسم والصفة ↕</th>
+              <th style="padding: 8px; text-align: right; cursor: pointer;" onclick="sortQiraatModal('category')">الطبقة في القراءات ↕</th>
+              <th style="padding: 8px; text-align: right; cursor: pointer;" onclick="sortQiraatModal('death')">سنة الوفاة ↕</th>
+              <th style="padding: 8px; text-align: right; cursor: pointer;" onclick="sortQiraatModal('city')">البلد / الإقامة ↕</th>
+              <th style="padding: 8px; text-align: center; cursor: pointer;" onclick="sortQiraatModal('in_bukhari')">📖 في صحيح البخاري ↕</th>
+              <th style="padding: 8px; text-align: center;">إجراء</th>
+            </tr>
+            <!-- Filter Row -->
+            <tr style="background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid var(--border-color);">
+              <th style="padding: 4px;">
+                <input type="text" id="qfilter-name" placeholder="ابحث بالاسم..." oninput="onQiraatModalFilterChange()" style="width: 100%; padding: 4px 8px; background: var(--input-bg); border: 1px solid var(--input-border); color: #fff; border-radius: 4px; font-size: 11px;">
+              </th>
+              <th style="padding: 4px;">
+                <select id="qfilter-category" onchange="onQiraatModalFilterChange()" style="width: 100%; padding: 4px; background: var(--input-bg); border: 1px solid var(--input-border); color: #fff; border-radius: 4px; font-size: 11px;">
+                  <option value="all">كل الطبقات</option>
+                  <option value="0">مقام الوحي</option>
+                  <option value="1">الصحابة الكرام</option>
+                  <option value="2">أئمة التابعين</option>
+                  <option value="3">القراء العشرة</option>
+                  <option value="4">الرواة العشرون</option>
+                  <option value="5">أمهات الطرق</option>
+                </select>
+              </th>
+              <th style="padding: 4px;">
+                <input type="text" id="qfilter-death" placeholder="الوفاة..." oninput="onQiraatModalFilterChange()" style="width: 100%; padding: 4px 8px; background: var(--input-bg); border: 1px solid var(--input-border); color: #fff; border-radius: 4px; font-size: 11px;">
+              </th>
+              <th style="padding: 4px;">
+                <input type="text" id="qfilter-city" placeholder="المدينة..." oninput="onQiraatModalFilterChange()" style="width: 100%; padding: 4px 8px; background: var(--input-bg); border: 1px solid var(--input-border); color: #fff; border-radius: 4px; font-size: 11px;">
+              </th>
+              <th style="padding: 4px;">
+                <select id="qfilter-bukhari" onchange="onQiraatModalFilterChange()" style="width: 100%; padding: 4px; background: var(--input-bg); border: 1px solid var(--input-border); color: #fff; border-radius: 4px; font-size: 11px;">
+                  <option value="all">الكل</option>
+                  <option value="yes">✓ موجود في البخاري</option>
+                  <option value="no">✗ غير موجود</option>
+                </select>
+              </th>
+              <th style="padding: 4px; text-align: center;">
+                <button class="btn btn-gold" onclick="resetQiraatModalFilters()" style="padding: 3px 8px; font-size: 10px; width: 100%;">مسح</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="qiraat-modal-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

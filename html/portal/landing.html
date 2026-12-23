@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<!-- Subject: portal | html/portal/landing.html -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../ux.css">
+  <title>القرآن الكريم وصحيح البخاري | المنصة الرقمية التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* WARM ISLAMIC HERITAGE LIGHT PALETTE (مظهر التراث الإسلامي الأصيل) */
+      --bg-gradient-main: radial-gradient(circle at 50% 12%, #fbf9f4 0%, #f5f0e4 55%, #ede6d4 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: #dfd6c3;
+      --card-shadow: 0 12px 35px rgba(27, 38, 59, 0.08);
+      --gold-primary: #b38022;
+      --gold-dark: #8c6010;
+      --gold-light: #cfa144;
+      --gold-glow: rgba(179, 128, 34, 0.22);
+      --emerald-primary: #1e6b52;
+      --emerald-dark: #144d3b;
+      --emerald-light: #2d8a6b;
+      --emerald-glow: rgba(30, 107, 82, 0.22);
+      --text-main: #111b2b;
+      --text-secondary: #2c3e55;
+      --text-muted: #5e6f85;
+      --footer-bg: #eae3d2;
+      --footer-border: #d8ceb8;
+    }
+
+    body.dark-theme {
+      --bg-gradient-main: radial-gradient(circle at 50% 20%, #0f1c30 0%, #080d1a 60%, #04070d 100%);
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(245, 158, 11, 0.25);
+      --gold-primary: #d97706;
+      --gold-light: #fbbf24;
+      --gold-glow: rgba(245, 158, 11, 0.35);
+      --emerald-primary: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.3);
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --footer-bg: rgba(4, 7, 13, 0.8);
+      --footer-border: rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient-main);
+      color: var(--text-main);
+      font-family: 'Cairo', Tahoma, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Islamic Geometric Background Pattern Overlay */
+    .geometric-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.04) 2px, transparent 2px),
+        radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.03) 2px, transparent 2px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Decorative Arch Bar */
+    .top-ornament {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #1e6b52, #b38022, #1e6b52, transparent);
+      box-shadow: 0 0 15px var(--gold-glow);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header & Branding */
+    header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 20px 20px 20px;
+    }
+
+    .bismillah {
+      font-family: 'Amiri Quran', 'Scheherazade New', serif;
+      font-size: 26px;
+      color: #8c6010;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 4px rgba(140, 96, 16, 0.2);
+    }
+
+    .main-title {
+      font-size: 38px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #111b2b 15%, #8c6010 65%, #144d3b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    body.dark-theme .main-title {
+      background: linear-gradient(135deg, #ffffff 30%, #fef08a 70%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub-title {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Navigation Container & Hero Cards */
+    .portal-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 24px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 32px;
+    }
+
+    .portal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 38px 30px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 100% 0%, var(--glow-color, rgba(245, 158, 11, 0.15)), transparent 60%);
+      opacity: 0.6;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 35px var(--glow-color, rgba(245, 158, 11, 0.35));
+      border-color: var(--hover-border, #f59e0b);
+    }
+
+    .portal-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Specific Quran theme styling */
+    .card-quran {
+      --glow-color: rgba(16, 185, 129, 0.22);
+      --hover-border: #10b981;
+    }
+
+    /* Specific Hadith theme styling */
+    .card-hadith {
+      --glow-color: rgba(245, 158, 11, 0.22);
+      --hover-border: #f59e0b;
+    }
+
+    .card-header-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s ease;
+    }
+
+    .portal-card:hover .card-header-icon {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    .card-quran .card-header-icon {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .card-hadith .card-header-icon {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-quran .card-tag {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .card-hadith .card-tag {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .features-list li {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .features-list li span.bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .card-quran .features-list li span.bullet {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .card-hadith .features-list li span.bullet {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .card-button {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-quran .card-button {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+    }
+
+    .card-quran:hover .card-button {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+    }
+
+    .card-hadith .card-button {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+      color: #0f172a;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+    }
+
+    .card-hadith:hover .card-button {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--footer-border);
+      background: var(--footer-bg);
+    }
+
+    footer a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 30px;
+      }
+      .portal-container {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+      }
+      .portal-card {
+        padding: 28px 22px;
+      }
+    }
+  
+    /* Theme Toggle Button */
+    .top-controls-bar {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+    }
+    .btn-theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 6px 18px var(--gold-glow);
+    }
+    
+  </style>
+</head>
+<body class="light-theme">
+  <div class="top-controls-bar">
+    <button class="btn-theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" title="تبديل المظهر بين الفاتح والداكن">
+      <span id="theme-toggle-icon">🌙</span>
+      <span id="theme-toggle-text">الوضع الداكن</span>
+    </button>
+  </div>
+
+  <div class="top-ornament"></div>
+  <div class="geometric-overlay"></div>
+
+  <header>
+    <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <h1 class="main-title">الموسوعة الرقمية التفاعلية للقرآن والحديث</h1>
+    <p class="sub-title">منصة متقدمة تجمع بين القراءة التفاعلية المتقنة للمصحف الشريف وتحليل المتشابهات اللفظية، واستكشاف شبكة أسانيد ورواة صحيح البخاري ورسم مسارات الرواية.</p>
+  </header>
+  <p class="ux-hint">اختر المصحف أو صحيح البخاري. للبوابة التي تضم القراءات العشر أيضاً انتقل إلى <a href="index.html">الصفحة الرئيسية الكاملة</a>.</p>
+
+  <main class="portal-container">
+    <!-- 1. Quran Portal Card -->
+    <a href="../quran/quran.html" class="portal-card card-quran">
+      <div>
+        <div class="card-header-icon">📖</div>
+        <div class="card-title">
+          <span>القرآن الكريم</span>
+          <span class="card-tag">المصحف التفاعلي</span>
+        </div>
+        <p class="card-desc">
+          قارئ مصحف رقمي عالي الدقة بالرسم العثماني المعتمد، يتيح القراءة بصفحة مفردة أو صفحتين متقابلتين مع تقليب انسيابي واقعي، ومحرك ذكي لتحليل متطابقات ومتشابهات الآيات والكلمات في كامل التنزيل الحكيم.
+        </p>
+        <ul class="features-list">
+          <li><span class="bullet"></span> عرض المصحف صفحة بصفحة (604 صفحات) مع تقسيم السور والأجزاء والأحزاب</li>
+          <li><span class="bullet"></span> وضع القراءة المزدوج (صفحتان متقابلتان) كالمصحف الورقي الحقيقي</li>
+          <li><span class="bullet"></span> تفاعلية كاملة مع كل آية وكل كلمة بنقرة واحدة</li>
+          <li><span class="bullet"></span> لوحة جانبية ذكية لكشف المتشابهات والتكرار مع نسب التطابق الدقيقة</li>
+          <li><span class="bullet"></span> نظام تظليل لوني بصري يميز التطابق التام عن المتشابه اللفظي</li>
+        </ul>
+      </div>
+      <div class="card-button">
+        <span>فتح مصحف القرآن الكريم</span>
+        <span>⬅</span>
+      </div>
+    </a>
+
+    <!-- 2. Sahih al-Bukhari Portal Card -->
+    <a href="../bukhari/bukhari.html" class="portal-card card-hadith">
+      <div>
+        <div class="card-header-icon">📜</div>
+        <div class="card-title">
+          <span>صحيح البخاري</span>
+          <span class="card-tag">أطلس الأسانيد والرواة</span>
+        </div>
+        <p class="card-desc">
+          المستكشف التفاعلي الشامل لجامع الإمام البخاري (7,277 حديثاً و 2,222 راوٍ ومسند). يتيح تتبع شجرة الإسناد من رسول الله ﷺ إلى المصنف، ودراسة مدارات الرواية وتراجم الرواة وربطها بنسخة الكتاب المطبوعة.
+        </p>
+        <ul class="features-list">
+          <li><span class="bullet"></span> مخطط شجري بياني شبكي متقدم يربط حلقات السماع والتحمل الحديثي</li>
+          <li><span class="bullet"></span> فهرس كامل لرجال ورواة الحديث (2,222 راوٍ) مع إحصائيات الأحاديث المارة بكل راوٍ</li>
+          <li><span class="bullet"></span> بطاقة التخريج والحكم الحديثي على طريقة الدرر السنية وجامع خادم الحرمين</li>
+          <li><span class="bullet"></span> ربط مباشر بكل حديث مع شرح فتح الباري لابن حجر العسقلاني</li>
+          <li><span class="bullet"></span> تصفح فوري لأصل الصفحة المطبوعة في نسخة الكتاب PDF</li>
+        </ul>
+      </div>
+      <div class="card-button">
+        <span>استكشاف صحيح البخاري</span>
+        <span>⬅</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <p>منصة علمية وقفية لخدمة كتاب الله وسنة رسوله ﷺ • تم تطويرها بأحدث تقنيات الويب الرقمية</p>
+  </footer>
+
+  <script>
+    let currentTheme = localStorage.getItem('app_portal_theme') || 'light';
+
+    function initTheme() {
+      applyTheme(currentTheme);
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('app_portal_theme', currentTheme);
+      applyTheme(currentTheme);
+    }
+
+    function applyTheme(theme) {
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-toggle-icon');
+      const text = document.getElementById('theme-toggle-text');
+
+      if (theme === 'dark') {
+        document.body.classList.remove('light-theme');
+        document.body.classList.add('dark-theme');
+        if (icon) icon.textContent = '☀️';
+        if (text) text.textContent = 'الوضع الفاتح';
+      } else {
+        document.body.classList.remove('dark-theme');
+        document.body.classList.add('light-theme');
+        if (icon) icon.textContent = '🌙';
+        if (text) text.textContent = 'الوضع الداكن';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initTheme);
+  </script>
+
+</body>
+</html>
